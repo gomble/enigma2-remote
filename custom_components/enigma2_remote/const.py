@@ -18,9 +18,11 @@ CONF_PORT = "port"
 CONF_SSL  = "ssl"
 CONF_USERNAME = "username"
 CONF_PASSWORD = "password"
+CONF_ENABLE_BUTTONS = "enable_buttons"
 
 DEFAULT_PORT = 80
 DEFAULT_SSL  = False
+DEFAULT_ENABLE_BUTTONS = False
 
 # Enigma2 Remote Control Key Codes (from OpenWebif full remote data-code attributes)
 KEY_CODES = {

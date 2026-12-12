@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.8.0b1 - BETA: Button entities, friendly command names, real power state
+
+> **Beta release** — not served as default in HACS.
+
+Thanks to [@mohnen](https://github.com/mohnen) for the contribution (#4).
+
+### Integration
+
+- **Optional button entities** — one button per remote hard key (31 buttons, Harmony/Melodious-style names). Disabled by default; enable under *Configure* on the integration
+- **Friendly command names** — `remote.send_command` accepts `KEY_*` names and aliases such as "direction up" (case/separator-insensitive)
+- **Real power state** — the remote entity polls `/api/powerstate`; an unreachable box is reported as off, the entity stays available
+- Shared `Enigma2Device` OpenWebif client for remote and buttons
+- Minimum Home Assistant version raised to 2024.5.0
+
+---
+
 ## v1.7.5
 
 ### Repository

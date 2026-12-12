@@ -33,8 +33,10 @@ class Enigma2Remote(RemoteEntity):
 
     async def async_update(self) -> None:
         """Poll /api/powerstate so is_on reflects the real standby state."""
-        self._attr_is_on = await self._device.async_power_state()
-        self._attr_available = self._attr_is_on is not None
+        state = await self._device.async_power_state()
+        # Unreachable box (e.g. deep standby) is reported as "off" instead of
+        # "unavailable" so it can still be controlled from HA / automations.
+        self._attr_is_on = bool(state)
 
     @property
     def device_info(self):

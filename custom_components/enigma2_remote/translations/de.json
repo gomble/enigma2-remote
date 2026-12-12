@@ -22,5 +22,16 @@
     "abort": {
       "already_configured": "Dieses Gerät ist bereits konfiguriert."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "description": "Erstellt pro Fernbedienungstaste eine Button-Entität (z. B. für Harmony/Melodious-Hubs).",
+        "data": {
+          "enable_buttons": "Button-Entitäten aktivieren"
+        }
+      }
+    }
   }
 }

@@ -22,5 +22,16 @@
     "abort": {
       "already_configured": "Bu cihaz zaten yapılandırılmış."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "description": "Create one button entity per remote key (e.g. for Harmony/Melodious hubs).",
+        "data": {
+          "enable_buttons": "Enable button entities"
+        }
+      }
+    }
   }
 }

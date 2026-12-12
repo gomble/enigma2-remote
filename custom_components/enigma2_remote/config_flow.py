@@ -7,10 +7,17 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_PORT, CONF_USERNAME, CONF_PASSWORD
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import aiohttp_client
 
-from .const import DOMAIN, DEFAULT_PORT, DEFAULT_SSL, CONF_SSL
+from .const import (
+    CONF_ENABLE_BUTTONS,
+    CONF_SSL,
+    DEFAULT_ENABLE_BUTTONS,
+    DEFAULT_PORT,
+    DEFAULT_SSL,
+    DOMAIN,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -35,6 +42,12 @@ class Enigma2RemoteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Enigma2 Remote Control."""
 
     VERSION = 1
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(config_entry):
+        """Return the options flow."""
+        return Enigma2RemoteOptionsFlow()
 
     async def async_step_user(self, user_input=None):
         """Handle the initial step."""
@@ -205,3 +218,22 @@ class Enigma2RemoteConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 "Unexpected error while testing connection to %s: %s", url, err
             )
             return "unknown", str(err)
+
+
+class Enigma2RemoteOptionsFlow(config_entries.OptionsFlow):
+    """Options: enable the optional button entities."""
+
+    async def async_step_init(self, user_input=None):
+        """Manage the options."""
+        if user_input is not None:
+            return self.async_create_entry(data=user_input)
+
+        current = self.config_entry.options.get(
+            CONF_ENABLE_BUTTONS, DEFAULT_ENABLE_BUTTONS
+        )
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema(
+                {vol.Optional(CONF_ENABLE_BUTTONS, default=current): bool}
+            ),
+        )
